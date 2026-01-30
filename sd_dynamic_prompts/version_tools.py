@@ -86,7 +86,7 @@ def get_install_result(req_str: str) -> InstallResult:
     req = Requirement(req_str)
     try:
         installed_version = importlib.metadata.version(req.name)
-    except ImportError:
+    except importlib.metadata.PackageNotFoundError:
         installed_version = None
     res = InstallResult(requirement=req, installed=installed_version)
     return res
